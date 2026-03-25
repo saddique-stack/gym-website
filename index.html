@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ROHANI | Pakistan's Premier Strength Sanctuary</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="loader-wrapper" id="loader">
+    <div class="loader"></div>
+</div>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">ROHANI<span>FIT</span></div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">🌗</button>
+        <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#plans">Membership</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#trainers">Trainers</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#register" class="btn-secondary" style="padding: 6px 24px;">Join Now</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero Section with Static Background (Offline Safe) -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="brand-tag">ROHANI FITNESS</div>
+            <h1>FORGE YOUR <span style="color:#e31b23;">LEGACY</span></h1>
+            <div class="tagline">Build Strength. Transform Your Life.</div>
+            <p>Pakistan's premier strength sanctuary — where raw power meets disciplined spirit. Train with champions, rise like a warrior.</p>
+            <a href="#register" class="btn-primary"> Join Rohani Today</a>
+        </div>
+    </section>
+
+    <!-- Intro -->
+    <section class="fade-up">
+        <div class="container" style="text-align: center; max-width: 800px;">
+            <h2>Beyond Limits</h2>
+            <p style="font-size: 1.1rem;">RohaniFit blends high-intensity coaching, state-of-the-art equipment, and a supportive tribe to help you unlock your true potential. From beginners to pros, we forge champions. Located in the heart of Pakistan, we bring world-class fitness to your doorstep.</p>
+        </div>
+    </section>
+
+    <!-- Membership Plans -->
+    <section id="plans" class="fade-up">
+        <div class="container">
+            <div class="section-header"><h2>Membership Plans</h2></div>
+
+            <div class="plan-calculator">
+                <h3>Instant Plan Cost Calculator</h3>
+                <form id="planCalcForm" class="plan-calc-form">
+                    <div class="calc-row">
+                        <label for="duration">Duration (months):</label>
+                        <input type="number" id="duration" min="1" max="24" value="1">
+                    </div>
+                    <div class="calc-row">
+                        <label for="selectedPlan">Choose Plan:</label>
+                        <select id="selectedPlan">
+                            <option value="3999">Basic (₨ 3,999/mo)</option>
+                            <option value="7499">Standard (₨ 7,499/mo)</option>
+                            <option value="12999">Premium (₨ 12,999/mo)</option>
+                        </select>
+                    </div>
+                    <div class="calc-row">
+                        <label><input type="checkbox" id="ptAddon"> Personal training add-on (₨ 2,499/mo)</label>
+                    </div>
+                    <button type="button" id="calcBtn" class="btn-secondary">Calculate Total</button>
+                    <p id="calcResult" class="calc-result">Total: ₨ 3,999</p>
+                </form>
+            </div>
+
+            <div class="plans-grid">
+                <div class="plan-card"><h3>Basic</h3><div class="price">₨ 3,999<span style="font-size:1rem;">/mo</span></div><ul><li>✓ Full Gym Access</li><li>✓ Locker Room</li><li>✓ 1 Group Class/Week</li><li>✗ Personal Training</li></ul><button class="btn-primary buy-plan" data-plan="Basic">Buy Now</button></div>
+                <div class="plan-card"><h3>Standard</h3><div class="price">₨ 7,499<span style="font-size:1rem;">/mo</span></div><ul><li>✓ All Basic Features</li><li>✓ Unlimited Classes</li><li>✓ Nutrition Guide</li><li>✓ 1 PT Session/Month</li></ul><button class="btn-primary buy-plan" data-plan="Standard">Buy Now</button></div>
+                <div class="plan-card"><h3>Premium</h3><div class="price">₨ 12,999<span style="font-size:1rem;">/mo</span></div><ul><li>✓ Unlimited Everything</li><li>✓ 4 PT Sessions/Month</li><li>✓ Sauna & Recovery</li><li>✓ Guest Privileges</li></ul><button class="btn-primary buy-plan" data-plan="Premium">Buy Now</button></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Schedule with Filter -->
+    <section id="schedule" class="fade-up" style="background: #050505;">
+        <div class="container">
+            <div class="section-header"><h2>Class Schedule</h2></div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="Yoga">Yoga</button>
+                <button class="filter-btn" data-filter="Cardio">Cardio</button>
+                <button class="filter-btn" data-filter="Strength">Strength</button>
+            </div>
+            <div class="schedule-wrapper">
+                <table class="schedule-table" id="scheduleTable">
+                    <thead><tr><th>Day</th><th>Time</th><th>Class Type</th><th>Instructor</th></tr></thead>
+                    <tbody id="scheduleBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainer Profiles - Pakistani / South Asian Models -->
+    <section id="trainers" class="fade-up">
+        <div class="container">
+            <div class="section-header"><h2>Elite Coaches</h2></div>
+            <div class="trainers-grid" id="trainersGrid"></div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="fade-up" style="background: #080808;">
+        <div class="container">
+            <div class="section-header"><h2>Member Stories</h2></div>
+            <div class="testimonial-slider">
+                <div class="testimonial-container" id="testimonialContainer"></div>
+                <div class="slider-nav"><span id="prevSlide"><i class="fas fa-chevron-left"></i></span><span id="nextSlide"><i class="fas fa-chevron-right"></i></span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Registration Form -->
+    <section id="register" class="fade-up">
+        <div class="container">
+            <div class="section-header"><h2>Become A Member</h2></div>
+            <form id="regForm" style="background:#111; padding: 40px; border-radius: 32px;">
+                <div class="form-row">
+                    <div><div class="form-group"><input type="text" id="name" placeholder="Full Name" required></div><div id="nameError" class="error-msg"></div></div>
+                    <div><div class="form-group"><input type="email" id="email" placeholder="Email Address" required></div><div id="emailError" class="error-msg"></div></div>
+                </div>
+                <div class="form-row">
+                    <div><div class="form-group"><input type="tel" id="phone" placeholder="Phone Number" required></div><div id="phoneError" class="error-msg"></div></div>
+                    <div><div class="form-group"><select id="planSelect"><option value="Basic">Basic - ₨ 3,999/mo</option><option value="Standard">Standard - ₨ 7,499/mo</option><option value="Premium">Premium - ₨ 12,999/mo</option></select></div></div>
+                </div>
+                <div class="form-group"><textarea rows="3" id="message" placeholder="Your fitness goals..."></textarea></div>
+                <button type="submit" class="btn-primary" style="width:100%;">Register Now</button>
+                <p id="formFeedback" style="margin-top: 16px; text-align:center;"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="fade-up">
+        <div class="container">
+            <div class="section-header"><h2>Frequently Asked Questions</h2></div>
+            <div class="faq-card">
+                <div class="faq-question">What is the cancellation policy?</div>
+                <div class="faq-answer">You can cancel anytime with a 30-day notice. No hidden fee and full support to pause membership.</div>
+            </div>
+            <div class="faq-card">
+                <div class="faq-question">Is nutrition coaching included?</div>
+                <div class="faq-answer">Nutrition guides available in Standard and Premium plans. You can add custom meal planning in-person.</div>
+            </div>
+            <div class="faq-card">
+                <div class="faq-question">Can I change my plan later?</div>
+                <div class="faq-answer">Yes, upgrade or downgrade at any time. Changes take effect from next billing cycle.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact + Map + Free Trial -->
+    <section id="contact" class="fade-up">
+        <div class="container">
+            <div class="section-header"><h2>Get In Touch</h2></div>
+            <div class="contact-grid">
+                <div><div class="contact-info"><h3>📍 Visit Us</h3><p>DHA Phase 8, Lahore - Pakistan</p><h3>📞 Call Us</h3><p>+92 300 123 4567</p><a href="https://wa.me/923001234567?text=I'm%20interested%20in%20RohaniFit" class="whatsapp-btn" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Chat</a><div style="margin-top: 30px;"><a href="#register" class="btn-primary">Get Free Trial →</a></div></div></div>
+                <div class="map"><iframe src="https://maps.google.com/maps?q=31.4704,74.4065&z=14&output=embed" width="100%" height="300" style="border:0; border-radius:24px;" allowfullscreen="" loading="lazy"></iframe></div>
+            </div>
+        </div>
+    </section>
+    <footer><p>© 2025 RohaniFit — Pakistan's Premier Strength Sanctuary. All rights reserved. | Forge Your Legacy</p></footer>
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+</main>
+
+<script defer src="./index.js"></script>
+</body>
+</html>
